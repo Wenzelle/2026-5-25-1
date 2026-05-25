@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle Properties Calculator</title>
+    <style>
+        /* 核心置中關鍵：利用 flexbox 讓 body 內的元件絕對置中 */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center; /* 水平置中 */
+            align-items: center;     /* 垂直置中 */
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+        h2 { 
+            color: #333; 
+            margin-top: 0;
+            text-align: center;
+        }
+        label { font-weight: bold; display: block; margin-top: 15px; }
+        input { width: 100%; padding: 10px; margin-top: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; background-color: #27ae60; color: white; border: none; padding: 12px; margin-top: 20px; cursor: pointer; border-radius: 4px; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #219653; }
+        .result { margin-top: 20px; padding: 15px; background: #eef9f3; border-left: 5px solid #27ae60; font-weight: bold; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>圓形性質計算器</h2>
+    <label for="radiusInput">請輸入圓的半徑：</label>
+    <input type="number" id="radiusInput" placeholder="例如: 5" step="any">
+    
+    <button onclick="performCalculations()">開始計算</button>
+
+    <div class="result" id="outputConsole">
+        等待輸入半徑並點擊計算...
+    </div>
+</div>
+
+<script>
+    // 1. 建立計算圓周長的函式
+    function calcCircumfrence(radius) {
+        const circumference = 2 * Math.PI * radius;
+        return "The circumference is " + circumference.toFixed(2);
+    }
+
+    // 2. 建立計算圓面積的函式
+    function calcArea(radius) {
+        const area = Math.PI * Math.pow(radius, 2);
+        return "The area is " + area.toFixed(2);
+    }
+
+    // 觸發計算與網頁畫面更新的主程式
+    function performCalculations() {
+        const radius = parseFloat(document.getElementById("radiusInput").value);
+        const outputDiv = document.getElementById("outputConsole");
+
+        if (isNaN(radius) || radius <= 0) {
+            outputDiv.innerHTML = "<span style='color:red;'>請輸入大於 0 的有效半徑數字！</span>";
+            return;
+        }
+
+        const circumferenceResult = calcCircumfrence(radius);
+        const areaResult = calcArea(radius);
+
+        outputDiv.innerHTML = circumferenceResult + "<br>" + areaResult;
+    }
+</script>
+
+</body>
+</html>
